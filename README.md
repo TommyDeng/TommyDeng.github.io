@@ -11,18 +11,23 @@
 不依赖任何框架与构建工具，纯静态单页：
 
 - `index.html` —— 页面结构，图标以内联 SVG sprite 复用
-- `styles.css` —— 设计变量、布局与响应式样式
+- `css/base.css` —— 各主题共用的重置、布局骨架与响应式规则
+- `css/theme-*.css` —— 三套可切换的主题样式
 - `assets/` —— 头像插画与 favicon
-- 字体走 Google Fonts：**Lora**（拉丁展示）、**Noto Serif SC**（中文标题）、**Noto Sans SC**（正文 / UI）
+- 字体走 Google Fonts：**Lora**、**Noto Serif SC**、**Noto Sans SC**、**Space Grotesk**、**JetBrains Mono**
 
 ## 目录结构
 
 ```
 .
 ├── index.html            # 页面本体（结构 + 图标）
-├── styles.css            # 设计变量、布局、响应式
+├── css/
+│   ├── base.css          # 共用骨架与响应式
+│   ├── theme-paper.css   # 手账主题（默认）
+│   ├── theme-night.css   # 夜间主题
+│   └── theme-pop.css     # 活泼主题
 ├── assets/
-│   ├── avatar.jpg        # 简介区手绘插画
+│   ├── avatar-stuart.jpg # 简介区头像（600×600）
 │   └── favicon.svg       # 站点图标
 └── README.md
 ```
@@ -36,30 +41,19 @@ python3 -m http.server 8000
 # 打开 http://localhost:8000
 ```
 
-## 设计规范
+## 主题
 
-集中定义在 `styles.css` 的 `:root` 里，改这里即可整体换肤：
+页面右上角可切换三套风格，选择存在 `localStorage`（键 `theme`），下次访问沿用；没选过时跟随系统：深色模式用「夜间」，否则用「手账」。
 
-| 变量 | 值 | 用途 |
+| 主题 | 文件 | 风格 |
 | --- | --- | --- |
-| `--bg` | `#f7f5ed` | 页面底色 |
-| `--card` | `#fcfbf6` | 卡片底色 |
-| `--line` | `#dadfd0` | 描边与分隔线 |
-| `--ink` | `#293b2e` | 主文字 |
-| `--leaf` | `#4d6942` | 强调色 / 状态 / 链接 |
-| `--muted` | `#5f6959` | 次要文字 |
-| `--emblem` | `#ecf0e3` | 徽标与联系区块底色 |
+| 手账 `paper` | `css/theme-paper.css` | 纸张底色、Lora 大标题、编号列表式项目 |
+| 夜间 `night` | `css/theme-night.css` | 深色底、荧光绿点缀、等宽标签、三列卡片 |
+| 活泼 `pop` | `css/theme-pop.css` | 奶油底、黄色主色、粗描边硬阴影卡片 |
 
-版心宽度 `min(1013px, 100% - 96px)`，断点为 `max-width: 860px`（单列布局）。
+每个主题的颜色变量都在各自文件顶部的 `:root` 里。新增主题：加一个 `css/theme-<名字>.css`，再在 `index.html` 的切换按钮和两段脚本里的颜色表各加一项。
 
-## 响应式
-
-| | 桌面 | 移动 |
-| --- | --- | --- |
-| 版心 | 1013px | 100% − 48px |
-| 导航栏高 | 100px | 76px |
-| 姓名 | 60px | 42px |
-| 项目栅格 | 两列，间距 24px | 单列，间距 17px |
+断点：`max-width: 960px`（卡片两列）、`860px`（单列）、`520px`（导航只留图标）。
 
 ## 部署
 
@@ -100,8 +94,12 @@ gh run list --workflow deploy.yml --limit 3                     # Cloudflare
 
 - **每日菜谱** —— 记录每日三餐与家庭菜谱的小工具 · 已上线，持续维护中
   <https://menu.tommydeng.org/>
-- **Nova AI** —— 一个极简的自托管 LLM 聊天前端 · 已上线，持续维护
-  <https://ai.tommydeng.org/>
+- **耳语 Whisper** —— 只给亲友用的端到端加密通讯工具（Linux / Windows 桌面端）· 已发布
+  <https://github.com/TommyDeng/Whisper/releases/latest>
+- **诚德总账** —— 诚德围挡总账网页版（Cloudflare Workers + D1）· 已上线，内部使用
+  <https://chengde.tommydeng.org/>
+- **命盘** —— 八字排盘与运势推演（自建在 VPS 上）· 已上线，邀请制
+  <https://bazi.tommydeng.org/>
 
 ## 联系
 
